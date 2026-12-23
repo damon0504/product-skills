@@ -1,43 +1,20 @@
 # Product Skills
 
-[中文](README.md) · Four skills for product decisions in Chinese · [MIT](LICENSE)
+Four Chinese-language skills for product managers working with AI. Use one to explore an idea, organize notes, clarify a requirement, or draft a product requirements document (PRD).
 
-**Paid conversion fell. Should you discount next week?** People who mention price may also hit payment errors. Check the overlap before choosing an experiment. [Read the Chinese test excerpts](examples/README.md).
+A merchant asks an AI assistant to analyze last week’s sales. A week later, they click **Run again**. Do they want the latest full week, or the original dates with corrected orders? That choice changes what the product needs to remember.
 
-For product managers, teams and independent builders. Start with one task.
+## Quick start
 
-| What you have | Choose | What you get |
-|---|---|---|
-| Conflicting reports | [Organize](skills/structuring-information/SKILL.md) | Sources, duplicates and unresolved differences |
-| A proposed feature | [Analyze](skills/analyze-requirements/SKILL.md) | A comparison and next steps for different findings |
-| Time for one priority | [Discuss](skills/discussing/SKILL.md) | Trade-offs and one question that can change your choice |
-| Agreed behavior to review | [Draft a PRD](skills/create-prd/SKILL.md) | Testable examples and disputed rules held for a decision |
+Open an empty folder in an AI assistant with network access, local file access and a terminal, such as Codex. Send these two lines to get the files and see what each skill does.
 
-## Try the discount question
-
-Clone this repository into a new folder with `git clone https://github.com/damon0504/product-skills.git`. Open the copy with a local agent that can read files, such as Codex. Use only sanitized inputs.
-
-1. At this repository root, ask your agent to create a fresh empty practice folder, copy the entire skills/analyze-requirements directory under .agents/skills in it, check that the copy matches, and print the practice folder’s full path. Stop on a name collision. Alternatively run this shell command.
-
-```sh
-demo=$(mktemp -d) &&
-mkdir -p "$demo/.agents/skills" &&
-cp -R skills/analyze-requirements "$demo/.agents/skills/" &&
-cd "$demo" &&
-printf '%s\n' "$PWD"
+```text
+请克隆 https://github.com/damon0504/product-skills 到 ./product-skills，目录已存在就停下。
+检查四个 Skill 是否齐全，告诉我各自能做什么，等我选择。
 ```
 
-2. Open a new session in the printed folder. Paste this Chinese request.
+Tell the assistant which skill to use and ask it to read that skill’s `SKILL.md` before working on your own request.
 
-> 读取 .agents/skills/analyze-requirements/SKILL.md，按它处理这个问题。我们的付费转化率最近下降了，老板希望下周上线一个会员折扣活动，帮我把需求整理一下。
+Choose [discussion](skills/discussing/SKILL.md), [organization](skills/structuring-information/SKILL.md), [requirements](skills/analyze-requirements/SKILL.md) or [PRD](skills/create-prd/SKILL.md) independently. Keep the full skill folder, including its references. Use sanitized inputs. Tests cover Chinese tasks with explicit loading. English output and automatic discovery are unverified.
 
-3. Check which file the agent read. Expect a like-for-like comparison before committing to discounts. If you get a campaign plan or a single confident diagnosis, ask how to check overlapping symptoms and test each explanation. Pause if the evidence is too thin.
-
-## Troubleshooting and limits
-
-- On a name collision or wrong file, stop and keep the original. Repeat step 1 in a fresh folder. Give the absolute path of the new SKILL.md and verify the read. Use an accessible empty directory if permissions block you.
-- Missing [brief.md](skills/analyze-requirements/references/brief.md) for a full handoff? Check for an extra nested folder. Copy the complete directory to a new location, including for upgrades. To uninstall, move only the copy you made out of the skills folder.
-- To switch tasks, change the directory name in both steps. Carry sources, decisions, corrections and unresolved conflicts from notes into analysis. Discuss remaining trade-offs. [Try another example](examples/README.md).
-- The skills cannot grant approvals, implement changes or prove business impact. Testing covered explicit Chinese requests in local Codex and the macOS shell. English responses, other hosts and automatic discovery are untested.
-
-[Tests and failures](evals/README.md) · [Changes](CHANGELOG.md) · [Contributing and credits](CONTRIBUTING.md)
+[中文](README.md) · [Examples](examples/README.md) · [Evaluation](evals/README.md) · [Credits](CONTRIBUTING.md) · [MIT](LICENSE)
